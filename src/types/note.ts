@@ -12,7 +12,6 @@ export interface NoteResponse {
     totalPages: number;
     page: number;
 }
-
 export interface NoteCreate {
     title: string;
     content: string;

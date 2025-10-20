@@ -37,6 +37,7 @@ const mutation = useMutation<Note, Error, NoteCreate>({
     onSuccess: () => {
         queryClient.invalidateQueries({ queryKey: ["notes"] });
         alert("Note created successfully");
+        onClose();
     },
     onError: () => {
         alert("Error creating note");
@@ -50,7 +51,6 @@ const mutation = useMutation<Note, Error, NoteCreate>({
         mutation.mutate(values, {
           onSuccess: () => {
             resetForm();
-            onClose();
           },
         });
       }}

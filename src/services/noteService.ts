@@ -1,9 +1,10 @@
 import axios from "axios";
-import type { NoteResponse, NoteCreate, Note } from "../types/note";
+import type {  NoteCreate, Note, NoteResponse } from "../types/note";
 
 const BASE_URL = "https://notehub-public.goit.study/api/notes"
 
-export async function fetchNotes (page = 1, perPage = 12, search=''): Promise<NoteResponse> {
+export async function fetchNotes (page = 1, perPage = 12, search='') {
+  
   const params: Record<string, string | number> = {
     page,
     perPage,
@@ -23,7 +24,7 @@ export async function fetchNotes (page = 1, perPage = 12, search=''): Promise<No
 }
 
 export async function createNote(note: NoteCreate): Promise<Note> {
-  const response = await axios.post(BASE_URL, note, {
+  const response = await axios.post<Note>(BASE_URL, note, {
   headers: {
     Authorization: `Bearer ${import.meta.env.VITE_NOTEHUB_TOKEN}`,
   }
@@ -31,10 +32,10 @@ export async function createNote(note: NoteCreate): Promise<Note> {
   return response.data;
 }
 
-export async function deleteNote(id:string) {
+export async function deleteNote(id:string): Promise<Note>{
   const url = `${BASE_URL}/${id}`;
 
-  const response= await axios.delete<NoteResponse>(url, {
+  const response= await axios.delete<Note>(url, {
     headers: {
       Authorization: `Bearer ${import.meta.env.VITE_NOTEHUB_TOKEN}`,
     },

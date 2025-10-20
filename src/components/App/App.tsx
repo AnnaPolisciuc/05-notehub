@@ -4,12 +4,13 @@ import css from './App.module.css';
 import Pagination from '../Pagination/Pagination';
 import { useQuery } from '@tanstack/react-query';
 import { fetchNotes } from '../../services/noteService';
-import type { Note, NoteResponse } from '../../types/note';
+import type { Note } from '../../types/note';
 import { useState } from 'react';
 import SearchBox from '../SearchBox/SearchBox';
 import { useDebounce } from 'use-debounce';
 import NoteForm from '../NoteForm/NoteForm';
 import Modal from '../Modal/Modal';
+import type { NoteResponse } from "../../types/note"
 
 
 export default function App() {
@@ -40,11 +41,13 @@ return (
   <div className={css.app}>
 	<header className={css.toolbar}>
 		<SearchBox onSearch={handleSearch} searchQuery={search}/>
+		{data?.totalPages && data.totalPages > 1 && (
 		<Pagination 
 		page={page}
 		setPage={setPage}
-		totalPages={4}
+		totalPages={data.totalPages}
 		/>
+	)}
 		<button className={css.button}
 		onClick={() => setIsModalOpen(true)}
 		>
